@@ -3,6 +3,9 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  outputFileTracingIncludes: {
+    "/*": ["./prisma/dev.db"],
+  },
   experimental: {
     serverActions: {
       bodySizeLimit: "50mb",

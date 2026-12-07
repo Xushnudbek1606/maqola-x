@@ -7,6 +7,18 @@ import { slugify } from "@/lib/utils";
 const ALLOWED_IMAGE_EXT = [".jpg", ".jpeg", ".png", ".webp", ".svg"];
 const ALLOWED_PDF_EXT = [".pdf"];
 
+function getWritableUploadsBase(): string {
+  const isServerless = Boolean(
+    process.env.NETLIFY ||
+      process.env.AWS_LAMBDA_FUNCTION_NAME ||
+      process.env.VERCEL
+  );
+  if (isServerless) {
+    return path.join("/tmp", "uploads");
+  }
+  return path.join(process.cwd(), "public", "uploads");
+}
+
 export async function POST(request: NextRequest) {
   const unauthorized = await requireAdminApi();
   if (unauthorized) return unauthorized;
@@ -52,7 +64,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const uploadDir = path.join(process.cwd(), "public", "uploads", folder);
+    const uploadDir = path.join(getWritableUploadsBase(), folder);
     await fs.mkdir(uploadDir, { recursive: true });
 
     const uniqueName = `${Date.now()}-${baseName}${ext}`;

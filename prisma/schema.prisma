@@ -1,0 +1,86 @@
+// Prisma Schema — "Ilm-fan va Innovatsiya Jurnali" akademik nashr portali
+// PostgreSQL / Supabase'ga o'tish uchun datasource blokidagi provider qiymatini
+// "postgresql" ga o'zgartiring va DATABASE_URL ga postgres:// ulanish satrini kiriting.
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum PublicationType {
+  MAQOLA
+  TEZIS
+  KONFERENSIYA
+}
+
+model Category {
+  id           String        @id @default(cuid())
+  name         String
+  slug         String        @unique
+  code         String?
+  description  String?
+  publications Publication[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model JournalIssue {
+  id           String        @id @default(cuid())
+  title        String
+  slug         String        @unique
+  year         Int
+  volume       Int
+  issueNumber  Int
+  issn         String        @default("3030-3184")
+  description  String?
+  coverImage   String?
+  fullPdfUrl   String?
+  publishedAt  DateTime      @default(now())
+  status       PublishStatus @default(PUBLISHED)
+  downloads    Int           @default(0)
+  publications Publication[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([year, status])
+}
+
+model Publication {
+  id             String          @id @default(cuid())
+  title          String
+  slug           String          @unique
+  type           PublicationType @default(MAQOLA)
+  authors        String
+  abstract       String
+  keywords       String
+  content        String?
+  pdfUrl         String?
+  pages          String
+  sortOrder      Int             @default(0)
+  udk            String?
+  doi            String?
+  views          Int             @default(0)
+  downloads      Int             @default(0)
+  status         PublishStatus   @default(PUBLISHED)
+  publishedAt    DateTime        @default(now())
+  journalIssueId String
+  journalIssue   JournalIssue    @relation(fields: [journalIssueId], references: [id], onDelete: Cascade)
+  categoryId     String
+  category       Category        @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  @@index([type, status])
+  @@index([journalIssueId, sortOrder])
+  @@index([categoryId])
+}
