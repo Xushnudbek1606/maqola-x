@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 840" width="600" height="840">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b172e"/>
+      <stop offset="55%" stop-color="#14274a"/>
+      <stop offset="100%" stop-color="#1e3a69"/>
+    </linearGradient>
+    <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="840" fill="url(#bg)"/>
+  
+  <!-- Decorative geometric academic grid -->
+  <g stroke="#ffffff" stroke-opacity="0.07" fill="none">
+    <circle cx="520" cy="140" r="180" stroke-width="1.5"/>
+    <circle cx="520" cy="140" r="240" stroke-width="1"/>
+    <circle cx="80" cy="740" r="210" stroke-width="1.5"/>
+    <line x1="48" y1="0" x2="48" y2="840" stroke-width="1"/>
+    <line x1="552" y1="0" x2="552" y2="840" stroke-width="1"/>
+  </g>
+
+  <!-- Left spine bar -->
+  <rect x="0" y="0" width="18" height="840" fill="#2563eb"/>
+  <rect x="18" y="0" width="4" height="840" fill="#eab308" opacity="0.85"/>
+
+  <!-- Top ISSN & Open Access Header -->
+  <rect x="64" y="48" width="472" height="40" rx="4" fill="#ffffff" fill-opacity="0.08"/>
+  <text x="82" y="73" fill="#e2e8f0" font-family="Georgia, serif" font-size="13" letter-spacing="1.5">ISSN 3030-3184 (ONLINE)</text>
+  <text x="518" y="73" text-anchor="end" fill="#facc15" font-family="Arial, sans-serif" font-weight="bold" font-size="12" letter-spacing="1.2">OPEN ACCESS</text>
+
+  <!-- Main Journal Emblem & Title -->
+  <text x="64" y="165" fill="#93b4df" font-family="Arial, sans-serif" font-size="13" font-weight="bold" letter-spacing="2.5">RESPUBLIKA VA XALQARO ILMIY-AMALIY JURNAL</text>
+  <rect x="64" y="182" width="110" height="4" fill="url(#goldLine)"/>
+
+  <text x="64" y="248" fill="#ffffff" font-family="Georgia, serif" font-weight="bold" font-size="44" letter-spacing="1">ILM-FAN VA</text>
+  <text x="64" y="302" fill="#ffffff" font-family="Georgia, serif" font-weight="bold" font-size="44" letter-spacing="1">INNOVATSIYA</text>
+  <text x="64" y="346" fill="#cbd5e1" font-family="Georgia, serif" font-style="italic" font-size="22">Ilmiy maqolalar va tezislar to'plami</text>
+
+  <!-- Central Issue Card -->
+  <rect x="64" y="410" width="472" height="190" rx="10" fill="#ffffff" fill-opacity="0.09" stroke="#ffffff" stroke-opacity="0.18"/>
+  <text x="92" y="458" fill="#facc15" font-family="Arial, sans-serif" font-weight="bold" font-size="15" letter-spacing="2">2026-YIL • SENTABR</text>
+  <text x="92" y="516" fill="#ffffff" font-family="Georgia, serif" font-weight="bold" font-size="40">4-tom, 2-son (13)</text>
+  <text x="92" y="562" fill="#dce6f4" font-family="Arial, sans-serif" font-size="15">DOI: 10.5281/ilm-fan.2026.2</text>
+
+  <!-- Disciplines list -->
+  <text x="64" y="665" fill="#93b4df" font-family="Arial, sans-serif" font-size="12" letter-spacing="1.2">AXBOROT TEXNOLOGIYALARI • PEDAGOGIKA • IQTISODIYOT</text>
+  <text x="64" y="688" fill="#93b4df" font-family="Arial, sans-serif" font-size="12" letter-spacing="1.2">FILOLOGIYA • TABIIY VA TEXNIKA FANLARI</text>
+
+  <!-- Footer -->
+  <line x1="64" y1="742" x2="536" y2="742" stroke="#ffffff" stroke-opacity="0.2"/>
+  <text x="64" y="776" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="15">MAQOLA-X.UZ</text>
+  <text x="536" y="776" text-anchor="end" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="14">Toshkent — 2026</text>
+</svg>
